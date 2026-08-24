@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRISHTI | Disaster Command Center</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+            <h2>DRISHTI</h2>
+            <span>COMMAND CENTER</span>
+        </div>
+    </div>
+
+    <nav>
+
+        <a href="#" class="active" onclick="showSection('dashboard', this)">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="#" onclick="showSection('emergencies', this)">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Emergencies
+            <span class="badge">12</span>
+        </a>
+
+        <a href="#" onclick="showSection('rescue', this)">
+            <i class="fa-solid fa-truck-medical"></i>
+            Rescue Teams
+        </a>
+
+        <a href="#" onclick="showSection('hospitals', this)">
+            <i class="fa-solid fa-hospital"></i>
+            Hospitals
+        </a>
+
+        <a href="#" onclick="showSection('map', this)">
+            <i class="fa-solid fa-map-location-dot"></i>
+            Disaster Map
+        </a>
+
+        <a href="#" onclick="showSection('reports', this)">
+            <i class="fa-solid fa-file-lines"></i>
+            Reports
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div>
+            <h1>Disaster Command Center</h1>
+            <p>Real-time emergency response monitoring</p>
+        </div>
+
+        <div class="admin">
+
+            <div class="status">
+                <span></span>
+                System Online
+            </div>
+
+            <div class="admin-profile">
+                <i class="fa-solid fa-user-shield"></i>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Emergency Control</small>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="section active-section">
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card critical">
+
+                <div>
+                    <span>Critical Emergencies</span>
+                    <h2 id="criticalCount">5</h2>
+                    <small>Requires immediate action</small>
+                </div>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <span>Active Emergencies</span>
+                    <h2 id="activeCount">12</h2>
+                    <small>Currently being handled</small>
+                </div>
+
+                <i class="fa-solid fa-bell"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <span>Rescue Teams</span>
+                    <h2>18</h2>
+                    <small>11 currently deployed</small>
+                </div>
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <span>People Rescued</span>
+                    <h2>247</h2>
+                    <small>Today's total</small>
+                </div>
+
+                <i class="fa-solid fa-person-circle-check"></i>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN GRID -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- EMERGENCY TABLE -->
+
+            <div class="panel emergency-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Recent Emergencies</h2>
+                        <p>Latest citizen SOS requests</p>
+                    </div>
+
+                    <button onclick="showSection('emergencies')">
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>People</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="emergencyTable">
+
+                            <tr>
+                                <td>#DR-1024</td>
+
+                                <td>
+                                    <i class="fa-solid fa-water"></i>
+                                    Flood
+                                </td>
+
+                                <td>Bhubaneswar</td>
+
+                                <td>7</td>
+
+                                <td>
+                                    <span class="priority p1">
+                                        P1
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-tag active">
+                                        Active
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#DR-1023</td>
+
+                                <td>
+                                    <i class="fa-solid fa-fire"></i>
+                                    Fire
+                                </td>
+
+                                <td>Cuttack</td>
+
+                                <td>4</td>
+
+                                <td>
+                                    <span class="priority p1">
+                                        P1
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-tag assigned">
+                                        Assigned
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#DR-1022</td>
+
+                                <td>
+                                    <i class="fa-solid fa-house-crack"></i>
+                                    Earthquake
+                                </td>
+
+                                <td>Khordha</td>
+
+                                <td>12</td>
+
+                                <td>
+                                    <span class="priority p2">
+                                        P2
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-tag active">
+                                        Active
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#DR-1021</td>
+
+                                <td>
+                                    <i class="fa-solid fa-hill-rockslide"></i>
+                                    Landslide
+                                </td>
+
+                                <td>Ganjam</td>
+
+                                <td>3</td>
+
+                                <td>
+                                    <span class="priority p2">
+                                        P2
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-tag resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIORITY -->
+
+            <div class="panel priority-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Priority Distribution</h2>
+                        <p>Emergency severity</p>
+                    </div>
+
+                </div>
+
+                <div class="priority-chart">
+
+                    <div class="circle">
+
+                        <strong>12</strong>
+                        <span>Total</span>
+
+                    </div>
+
+                </div>
+
+                <div class="legend">
+
+                    <div>
+                        <span class="dot red"></span>
+                        Critical
+                        <strong>5</strong>
+                    </div>
+
+                    <div>
+                        <span class="dot orange"></span>
+                        High
+                        <strong>4</strong>
+                    </div>
+
+                    <div>
+                        <span class="dot yellow"></span>
+                        Medium
+                        <strong>3</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM GRID -->
+
+        <div class="bottom-grid">
+
+
+            <!-- RESCUE TEAMS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Rescue Teams</h2>
+                        <p>Current deployment</p>
+                    </div>
+
+                    <button onclick="showSection('rescue')">
+                        Manage
+                    </button>
+
+                </div>
+
+
+                <div class="team-list">
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+
+                        <div>
+                            <strong>Rescue Team RT-07</strong>
+                            <span>Flood Response</span>
+                        </div>
+
+                        <b class="available">
+                            Deployed
+                        </b>
+
+                    </div>
+
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+
+                        <div>
+                            <strong>Rescue Team RT-03</strong>
+                            <span>Medical Response</span>
+                        </div>
+
+                        <b class="ready">
+                            Available
+                        </b>
+
+                    </div>
+
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+
+                        <div>
+                            <strong>Rescue Team RT-11</strong>
+                            <span>Fire Response</span>
+                        </div>
+
+                        <b class="available">
+                            Deployed
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOSPITALS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Hospital Capacity</h2>
+                        <p>Live availability</p>
+                    </div>
+
+                    <button onclick="showSection('hospitals')">
+                        View
+                    </button>
+
+                </div>
+
+
+                <div class="hospital">
+
+                    <div>
+                        <strong>Capital Hospital</strong>
+                        <span>Bhubaneswar</span>
+                    </div>
+
+                    <div class="capacity">
+
+                        <div class="progress">
+                            <div style="width:65%"></div>
+                        </div>
+
+                        <small>
+                            35 beds available
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hospital">
+
+                    <div>
+                        <strong>SCB Medical College</strong>
+                        <span>Cuttack</span>
+                    </div>
+
+                    <div class="capacity">
+
+                        <div class="progress">
+                            <div style="width:40%"></div>
+                        </div>
+
+                        <small>
+                            18 beds available
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hospital">
+
+                    <div>
+                        <strong>AIIMS Bhubaneswar</strong>
+                        <span>Bhubaneswar</span>
+                    </div>
+
+                    <div class="capacity">
+
+                        <div class="progress">
+                            <div style="width:25%"></div>
+                        </div>
+
+                        <small>
+                            12 beds available
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMERGENCIES -->
+
+    <section id="emergencies" class="section">
+
+        <div class="page-title">
+
+            <h2>Emergency Management</h2>
+
+            <p>
+                Monitor and manage all citizen emergency requests.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="filter-bar">
+
+                <input
+                    type="text"
+                    id="searchEmergency"
+                    placeholder="Search emergency..."
+                    onkeyup="searchEmergency()"
+                >
+
+                <select>
+                    <option>All Types</option>
+                    <option>Flood</option>
+                    <option>Fire</option>
+                    <option>Earthquake</option>
+                    <option>Cyclone</option>
+                    <option>Landslide</option>
+                </select>
+
+                <select>
+                    <option>All Priority</option>
+                    <option>P1</option>
+                    <option>P2</option>
+                    <option>P3</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Emergency ID</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>People</th>
+                            <th>Priority</th>
+                            <th>Assigned Team</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>#DR-1024</td>
+                            <td>Flood</td>
+                            <td>Bhubaneswar</td>
+                            <td>7</td>
+                            <td><span class="priority p1">P1</span></td>
+                            <td>RT-07</td>
+                            <td><span class="status-tag active">Active</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#DR-1023</td>
+                            <td>Fire</td>
+                            <td>Cuttack</td>
+                            <td>4</td>
+                            <td><span class="priority p1">P1</span></td>
+                            <td>RT-11</td>
+                            <td><span class="status-tag assigned">Assigned</span></td>
+                            <td>
+                                <button class="action-btn">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESCUE -->
+
+    <section id="rescue" class="section">
+
+        <div class="page-title">
+
+            <h2>Rescue Teams</h2>
+
+            <p>Track and allocate emergency response teams.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="resource-card">
+                <i class="fa-solid fa-truck-medical"></i>
+                <h2>18</h2>
+                <p>Total Teams</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h2>11</h2>
+                <p>Currently Deployed</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2>7</h2>
+                <p>Available</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOSPITALS -->
+
+    <section id="hospitals" class="section">
+
+        <div class="page-title">
+
+            <h2>Hospital Coordination</h2>
+
+            <p>Monitor emergency healthcare capacity.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="resource-card">
+                <i class="fa-solid fa-bed"></i>
+                <h2>65</h2>
+                <p>Available Beds</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h2>11</h2>
+                <p>Available ICU Beds</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-hospital"></i>
+                <h2>24</h2>
+                <p>Connected Hospitals</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP -->
+
+    <section id="map" class="section">
+
+        <div class="page-title">
+
+            <h2>Disaster Map</h2>
+
+            <p>Real-time emergency locations will appear here.</p>
+
+        </div>
+
+        <div class="map-placeholder">
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            <h2>Live Disaster Map</h2>
+
+            <p>
+                GIS/Google Maps integration will be connected
+                during the backend phase.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORTS -->
+
+    <section id="reports" class="section">
+
+        <div class="page-title">
+
+            <h2>Reports & Analytics</h2>
+
+            <p>Disaster response performance and statistics.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="resource-card">
+                <i class="fa-solid fa-chart-column"></i>
+                <h2>247</h2>
+                <p>People Rescued</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-clock"></i>
+                <h2>11 min</h2>
+                <p>Average Response Time</p>
+            </div>
+
+            <div class="resource-card">
+                <i class="fa-solid fa-check-double"></i>
+                <h2>94%</h2>
+                <p>Resolution Rate</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>2
